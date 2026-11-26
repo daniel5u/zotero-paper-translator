@@ -357,6 +357,8 @@ var PaperTranslatorPrefs = {
       }, { repair: this.environmentReady });
       this.$("pt-uv-path").value = this.plugin.getPref("uvPath") || "";
       await this.refreshEnvironmentStatus();
+      // Hardware is detected with the environment's Python, so it was unknown until now
+      if (this.environmentReady && !this.hardware && !window.closed) this.loadHardware();
     }
     catch (e) {
       this.setStatus("pt-env-status", String(e.message || e), "error");
